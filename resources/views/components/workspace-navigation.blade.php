@@ -19,7 +19,7 @@
             <div class="workspace-links">@include('partials.workspace-links')</div>
         </x-navigation-menu>
         @if (in_array($role, ['student', 'teacher']))
-            <details class="workspace-notification-dropdown" data-navigation-dropdown data-notification-url="{{ route('notifications') }}" @if ($role === 'teacher') data-application-notifications @else data-student-notifications @endif>
+            <details class="workspace-notification-dropdown" data-navigation-dropdown data-notification-url="{{ route('notifications') }}" data-notification-owner="{{ hash('sha256', ($identity['uid'] ?? '').'|'.$role) }}" @if ($role === 'teacher') data-application-notifications @else data-student-notifications @endif>
                 @include('partials.notification-content', ['loading' => true])
             </details>
         @endif

@@ -1,0 +1,68 @@
+.motion-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.motion-counter { position: relative; }
+.motion-counter-visual { display: inline-block; min-width: min(var(--counter-size, 1ch), 100%); max-width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.motion-progress { margin-top: 22px; }
+.motion-progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--color-muted); font-size: .8125rem; }
+.motion-progress-label strong { color: var(--color-link); }
+.motion-progress-track { height: 8px; overflow: hidden; border-radius: 10px; background: var(--color-surface-soft); border: 1px solid var(--color-border); }
+.motion-progress-fill { display: block; width: 100%; height: 100%; background: var(--color-accent); border-radius: inherit; transform: scaleX(var(--progress, 0)); transform-origin: left; }
+body .button.is-submitting { position: relative; overflow: hidden; cursor: wait; transform: none; }
+.submit-original { display: inline-flex; align-items: center; justify-content: center; gap: inherit; visibility: hidden; }
+.submit-feedback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: .8125rem; white-space: nowrap; }
+.submit-spinner { width: 16px; height: 16px; flex-shrink: 0; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+body .form-group:focus-within > label { color: var(--color-link); }
+body.page-motion-ready [data-page-reveal]:has(input:focus, select:focus, textarea:focus) { opacity: 1; transform: none; transition: none; }
+.motion-empty-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 16px; border: 1px solid var(--color-border); border-radius: 14px; color: var(--color-link); background: var(--color-surface-soft); }
+.motion-empty-icon svg { width: 26px; height: 26px; }
+body .scoreboard-page .is-current-player > :is(th, td) { background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)); }
+body .scoreboard-page .is-current-player > th { box-shadow: inset 3px 0 var(--color-accent); }
+body :is(.tp-table, .scoreboard-table) tbody tr:focus-within { outline: 2px solid var(--color-accent); outline-offset: -2px; background: var(--color-surface-soft); }
+.motion-you-badge { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 12px; color: var(--color-on-accent); background: var(--color-accent); font-size: .75rem; font-weight: 700; }
+.notification-skeleton { display: none; padding: 0 10px 14px; }
+[aria-busy="true"] > .workspace-notification-panel .notification-skeleton { display: grid; gap: 18px; }
+.notification-skeleton-row { display: flex; align-items: center; gap: 12px; }
+.notification-skeleton-avatar { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-surface-soft); }
+.notification-skeleton-copy { display: grid; gap: 9px; flex: 1; min-width: 0; }
+.notification-skeleton-copy > span { display: block; position: relative; height: 9px; overflow: hidden; border-radius: 8px; background: var(--color-surface-soft); }
+.notification-skeleton-copy > span:last-child { width: 68%; }
+.workspace-notification-list > li { position: relative; isolation: isolate; border-radius: 10px; }
+.workspace-notification-list > li.motion-notice-new::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--color-accent); opacity: .12; }
+.download-steps { position: relative; }
+.download-steps > li { position: relative; }
+@media (min-width: 761px) {
+    .download-steps > li:not(:last-child)::after { content: ''; position: absolute; top: 15px; left: 42px; right: -12px; height: 1px; background: var(--color-border); z-index: 0; }
+    .download-steps > li > div { position: relative; z-index: 1; padding-inline: 6px; background: var(--color-surface); }
+}
+@media (max-width: 760px) {
+    .download-steps > li:not(:last-child)::after { content: ''; position: absolute; top: 42px; bottom: -12px; left: 15px; width: 1px; background: var(--color-border); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    body .workspace-navbar .workspace-desktop-links > a[aria-current="page"]::after { transform-origin: left; animation: ui-active-line 250ms ease-out both; }
+    body .workspace-navbar .workspace-links > a .workspace-icon { transition: transform 180ms ease; }
+    body .workspace-navbar .workspace-links > a:focus-visible .workspace-icon { transform: translateX(2px); }
+    .motion-progress-fill { transition: transform 650ms cubic-bezier(.2,.7,.25,1); }
+    .motion-progress-fill[data-progress-pending] { transform: scaleX(0); }
+    body.page-motion-ready [data-motion-press]:not(:disabled):active, body .game-home [data-motion-press]:not(:disabled):active { transform: scale(.985); transition-duration: 100ms; }
+    .submit-spinner { animation: ui-spin 800ms linear infinite; }
+    .field-error, .alert-success { animation: ui-feedback-enter 180ms ease-out both; }
+    .notification-skeleton-copy > span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text) 8%, transparent), transparent); animation: ui-skeleton-sweep 1.6s ease-in-out infinite; }
+    .workspace-notification-list > li.motion-notice-new::before { animation: ui-new-notice 1.8s ease-out forwards; }
+    .workspace-notification-count.motion-badge-new { animation: ui-badge-pulse 300ms ease-in-out 2; }
+    .motion-empty-icon { animation: ui-feedback-enter 300ms ease-out both; }
+    @media (hover: hover) and (pointer: fine) { body .workspace-navbar .workspace-links > a:hover .workspace-icon { transform: translateY(-2px); } }
+}
+@keyframes ui-active-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes ui-feedback-enter { from { opacity: .65; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes ui-skeleton-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes ui-new-notice { from { opacity: .18; } to { opacity: 0; } }
+@keyframes ui-badge-pulse { 50% { transform: scale(1.15); } }
+@media (max-width: 600px) {
+    .motion-progress-fill { transition-duration: 360ms; }
+    .notification-skeleton-row:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .motion-progress-fill { transition: none; }
+    .motion-progress-fill[data-progress-pending] { transform: scaleX(var(--progress, 0)); }
+    .submit-spinner, .field-error, .alert-success, .motion-empty-icon, .notification-skeleton-copy > span::after, .workspace-notification-count.motion-badge-new, .workspace-notification-list > li.motion-notice-new::before { animation: none; }
+}

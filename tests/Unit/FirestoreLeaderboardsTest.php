@@ -69,6 +69,22 @@ class FirestoreLeaderboardsTest extends TestCase
         return ['found' => ['name' => $this->resource.'/players/'.$uid, 'fields' => ['fullname' => ['stringValue' => $name], 'username' => ['stringValue' => 'DoNotShowUsername'], 'displayName' => ['stringValue' => 'AlsoNotAFullName']]]];
     }
 
+    public function test_personal_highlight_uses_uid_and_never_leaks_between_cached_viewers(): void
+    {
+        Http::fake([
+            $this->url.':runQuery' => Http::response([$this->scoreDocument('alice-uid', 'level1', '10'), $this->scoreDocument('bob-uid', 'level1', '27')]),
+            $this->url.':batchGet' => Http::response([$this->player('alice-uid', 'Same Name'), $this->player('bob-uid', 'Same Name')]),
+        ]);
+        $alice = $this->boards->levels('alice-uid');
+        $bob = $this->boards->levels('bob-uid');
+        $this->assertSame([false, true], array_column($alice[1]['players'], 'is_current'));
+        $this->assertSame([true, false], array_column($bob[1]['players'], 'is_current'));
+        $this->assertStringNotContainsString('alice-uid', json_encode($alice));
+        $this->assertStringNotContainsString('bob-uid', json_encode($bob));
+        $this->assertSame(['name', 'highest_score'], array_keys($this->boards->levels()[1]['players'][0]));
+        Http::assertSentCount(2);
+    }
+
     public function test_each_level_is_sorted_by_highest_score_with_only_public_fields(): void
     {
         Http::fake([

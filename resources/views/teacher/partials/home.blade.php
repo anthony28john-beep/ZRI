@@ -9,7 +9,7 @@
         <h1 id="teacher-home-heading">Guide their learning.<br><span>Inspire safer choices.</span></h1>
         <p class="th-description">Your students, their progress, and your next steps. Bring every learner closer to better decisions through play.</p>
         <div class="th-actions">
-            <a class="button" href="{{ route('teacher.students', $classQuery) }}">View students <span aria-hidden="true">&rarr;</span></a>
+            <a class="button th-primary" href="{{ route('teacher.students', $classQuery) }}">View students <span aria-hidden="true">&rarr;</span></a>
             <a class="th-secondary" href="{{ route('teacher.applications') }}">Review block applications <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
@@ -23,6 +23,13 @@
                     <div><dt>{{ $label }}</dt><dd>{{ $summary[$key] }}</dd></div>
                 @endforeach
             </dl>
+            @php($completionPercent = $summary['assigned'] > 0 ? (int) round(100 * $summary['completed'] / $summary['assigned']) : 0)
+            <div class="motion-progress">
+                <div class="motion-progress-label"><span>Class completion</span><strong>{{ $completionPercent }}%</strong></div>
+                <div class="motion-progress-track" role="progressbar" aria-label="{{ $levels[$level] }} class completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $completionPercent }}" aria-valuetext="{{ $summary['completed'] }} of {{ $summary['assigned'] }} students completed {{ $levels[$level] }}">
+                    <span class="motion-progress-fill" data-progress-fill style="--progress: {{ $completionPercent / 100 }}"></span>
+                </div>
+            </div>
             <p class="th-overview-note">All progress totals refer to {{ $levels[$level] }}. Started includes completed students; unavailable results are excluded.</p>
         @else
             <p class="th-empty-description">No classes have been assigned to you yet. Ask your administrator to assign a block to your account.</p>

@@ -2,6 +2,7 @@ import './theme';
 import './home-motion';
 import './page-motion';
 import './notifications';
+import './interaction-motion';
 
 window.addEventListener('pageshow', event => {
     if (event.persisted) { window.location.reload(); return; }
@@ -9,7 +10,10 @@ window.addEventListener('pageshow', event => {
         form.removeAttribute('aria-busy');
         form.querySelectorAll('button[data-original-label]').forEach(button => {
             button.innerHTML = button.dataset.originalLabel;
-            button.disabled = false;
+            button.disabled = button.dataset.originalDisabled === 'true';
+            if (button.dataset.originalAriaLabel) button.setAttribute('aria-label', button.dataset.originalAriaLabel);
+            else button.removeAttribute('aria-label');
+            button.classList.remove('is-submitting');
         });
     });
 });
@@ -113,8 +117,21 @@ document.addEventListener('submit', event => {
     if (form.getAttribute('aria-busy') === 'true') { event.preventDefault(); return; }
     form.setAttribute('aria-busy', 'true');
     form.querySelectorAll('button[type="submit"]').forEach(button => {
+        if (button.disabled) return;
         button.dataset.originalLabel = button.innerHTML;
+        button.dataset.originalDisabled = String(button.disabled);
+        button.dataset.originalAriaLabel = button.getAttribute('aria-label') || '';
+        const label = button.textContent.trim();
+        const compact = button.offsetWidth < 140;
+        const original = document.createElement('span');
+        original.className = 'submit-original'; original.setAttribute('aria-hidden', 'true');
+        while (button.firstChild) original.append(button.firstChild);
+        const feedback = document.createElement('span'); feedback.className = 'submit-feedback'; feedback.setAttribute('aria-hidden', 'true');
+        const spinner = document.createElement('span'); spinner.className = 'submit-spinner'; feedback.append(spinner);
+        if (!compact) feedback.append(document.createTextNode('Working…'));
+        button.append(original, feedback);
+        button.setAttribute('aria-label', `${label || 'Submit'}. Please wait.`);
+        button.classList.add('is-submitting');
         button.disabled = true;
-        button.textContent = 'Please wait…';
     });
 });

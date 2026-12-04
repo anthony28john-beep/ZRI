@@ -14,6 +14,7 @@
 @import './dark-mode.css';
 @import './page-motion.css';
 @import './ux.css';
+@import './interaction-motion.css';
 
 :root {
     --theme-color-scheme: light;

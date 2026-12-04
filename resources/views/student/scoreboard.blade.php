@@ -110,7 +110,7 @@
                                     <thead><tr><th scope="col">Player Name</th><th scope="col">Highest Score</th></tr></thead>
                                     <tbody>
                                         @foreach ($board['players'] as $player)
-                                            <tr><th scope="row">{{ $player['name'] }}</th><td class="scoreboard-score">{{ $player['highest_score'] }}</td></tr>
+                                            <tr @class(['is-current-player' => !empty($player['is_current'])])><th scope="row">{{ $player['name'] }} @if (!empty($player['is_current']))<span class="motion-you-badge">You</span>@endif</th><td class="scoreboard-score">{{ $player['highest_score'] }}</td></tr>
                                         @endforeach
                                     </tbody>
                                 </table>

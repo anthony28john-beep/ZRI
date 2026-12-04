@@ -17,11 +17,11 @@ class StudentNotifications
         $unavailable = [];
         try {
             $records = $this->database->getReference('student_notifications/'.$uid)->getValue() ?? [];
-            foreach (is_array($records) ? $records : [] as $record) {
+            foreach (is_array($records) ? $records : [] as $id => $record) {
                 if (($record['type'] ?? null) !== 'block_accepted' || ! is_string($record['block'] ?? null)) {
                     continue;
                 }
-                $items[] = ['title' => 'Block application accepted', 'message' => 'You have been accepted into '.$record['block'].'.',
+                $items[] = ['id' => 'block-'.$id, 'title' => 'Block application accepted', 'message' => 'You have been accepted into '.$record['block'].'.',
                     'icon' => 'users', 'url' => route('student.account'), 'sort' => $record['created_at'] ?? ''];
             }
         } catch (Throwable $exception) {

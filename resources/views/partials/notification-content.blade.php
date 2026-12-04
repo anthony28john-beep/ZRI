@@ -3,7 +3,10 @@
     <section class="workspace-notification-panel" aria-label="Notifications">
         <x-panel-close />
         <div class="workspace-notification-heading"><h2>Notifications</h2></div>
-        <p class="workspace-notification-caption" data-notification-status>Loading your updates…</p>
+        <p class="workspace-notification-caption" data-notification-status role="status">Loading your updates…</p>
+        <div class="notification-skeleton" data-notification-skeleton aria-hidden="true">
+            @foreach (range(1, 3) as $placeholder)<div class="notification-skeleton-row"><span class="notification-skeleton-avatar"></span><span class="notification-skeleton-copy"><span></span><span></span></span></div>@endforeach
+        </div>
         <noscript><p class="workspace-notification-caption">Open {{ $role === 'teacher' ? 'Block Applications' : 'your scoreboard or account information' }} to view updates.</p></noscript>
         <a class="workspace-notification-footer" href="{{ route($role === 'teacher' ? 'teacher.applications' : 'student.scoreboard') }}">{{ $role === 'teacher' ? 'View block applications' : 'View scoreboard' }} &rarr;</a>
     </section>
@@ -25,7 +28,7 @@
                         <p class="workspace-notification-caption">Students waiting for your approval</p>
                         <ul class="workspace-notification-list">
                             @foreach ($applicationNotifications as $notification)
-                                <li><a href="{{ route('teacher.applications') }}#application-{{ rawurlencode($notification['id']) }}"><span class="workspace-notification-avatar" aria-hidden="true"><x-nav-icon name="user" /></span><span><strong>{{ $notification['name'] }}</strong><span>wants to join <strong>{{ $notification['block'] }}</strong></span><small>Pending your review</small></span><span class="workspace-notification-dot" aria-hidden="true"></span></a></li>
+                                <li data-notification-key="application-{{ $notification['id'] }}"><a href="{{ route('teacher.applications') }}#application-{{ rawurlencode($notification['id']) }}"><span class="workspace-notification-avatar" aria-hidden="true"><x-nav-icon name="user" /></span><span><strong>{{ $notification['name'] }}</strong><span>wants to join <strong>{{ $notification['block'] }}</strong></span><small>Pending your review</small></span><span class="workspace-notification-dot" aria-hidden="true"></span></a></li>
                             @endforeach
                         </ul>
                         @if ($pendingApplicationCount > count($applicationNotifications))<p class="workspace-notification-caption">Showing the latest {{ count($applicationNotifications) }} of {{ $pendingApplicationCount }} requests.</p>@endif
@@ -46,7 +49,7 @@
                         <p class="workspace-notification-caption">Your recent game activity and block updates</p>
                         <ul class="workspace-notification-list">
                             @foreach ($studentNotifications['items'] as $notification)
-                                <li><a href="{{ $notification['url'] }}"><span class="workspace-notification-avatar" aria-hidden="true"><x-nav-icon :name="$notification['icon']" /></span><span><strong>{{ $notification['title'] }}</strong><span>{{ $notification['message'] }}</span>@if (!empty($notification['recorded_at']))<small>{{ $notification['recorded_at'] }}</small>@endif<small>{{ $notification['icon'] === 'trophy' ? 'View scoreboard' : 'View your block' }}</small></span></a></li>
+                                <li data-notification-key="{{ $notification['id'] ?? hash('sha256', $notification['title'].$notification['message'].($notification['recorded_at'] ?? '')) }}"><a href="{{ $notification['url'] }}"><span class="workspace-notification-avatar" aria-hidden="true"><x-nav-icon :name="$notification['icon']" /></span><span><strong>{{ $notification['title'] }}</strong><span>{{ $notification['message'] }}</span>@if (!empty($notification['recorded_at']))<small>{{ $notification['recorded_at'] }}</small>@endif<small>{{ $notification['icon'] === 'trophy' ? 'View scoreboard' : 'View your block' }}</small></span></a></li>
                             @endforeach
                         </ul>
                     @elseif (empty($studentNotifications['unavailable']))

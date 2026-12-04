@@ -4,11 +4,11 @@ const page = document.body;
 if (page && !document.querySelector('[data-home-motion]')) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const selectors = [
-        '.tp-heading', '.admin-page-heading', '.scoreboard-heading',
+        '.tp-heading', '.admin-page-heading', '.scoreboard-heading', '.download-heading',
         '.admin-home-intro > *', '.th-intro > *', '.about-intro-copy > *', '.brand-panel > *',
         '.admin-home-network', '.th-overview', '.admin-action-card', '.th-tool',
         '.tp-stat', '.scoreboard-stat', '.tp-panel', '.admin-guide', '.admin-form-panel',
-        '.account-card', '.verify-story', '.verify-content', '.form-panel', '.recovery-card',
+        '.account-card', '.verify-story', '.verify-content', '.form-panel', '.recovery-card', '.dashboard-card',
         '.about-chapter', '.about-chapter-nav', '.about-play-callout',
         '.download-art', '.download-details', '.download-start', '.scoreboard-results',
         '.activation-summary > div', '.enrollment-workflow > li', '.th-class-picker',

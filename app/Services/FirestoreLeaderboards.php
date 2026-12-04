@@ -14,7 +14,7 @@ class FirestoreLeaderboards
 {
     public function __construct(private FirestoreCredentials $credentials, private Database $database) {}
 
-    public function levels(): array
+    public function levels(?string $viewer = null): array
     {
         try {
             $connection = $this->credentials->connection();
@@ -23,11 +23,11 @@ class FirestoreLeaderboards
             throw new ScoreboardUnavailable('Leaderboards are temporarily unavailable. Please try again shortly.');
         }
         $resource = 'projects/'.$connection['project_id'].'/databases/'.config('firebase.firestore_database_id', '(default)').'/documents';
-        $key = 'global-leaderboards:v1:'.hash('sha256', $resource);
+        $key = 'global-leaderboards:v2:'.hash('sha256', $resource);
         try {
             $cached = Cache::get($key);
             if (is_array($cached)) {
-                return $cached;
+                return $this->present($cached, $viewer);
             }
         } catch (Throwable) {
             // Fall back to the live query if caching is unavailable.
@@ -39,7 +39,17 @@ class FirestoreLeaderboards
             // A successful query remains usable even if the cache write fails.
         }
 
-        return $boards;
+        return $this->present($boards, $viewer);
+    }
+
+    private function present(array $boards, ?string $viewer): array
+    {
+        return array_map(fn ($board) => [
+            'name' => $board['name'],
+            'players' => array_map(fn ($entry) => [
+                'name' => $entry['name'], 'highest_score' => $entry['highest_score'],
+            ] + ($viewer === null ? [] : ['is_current' => ($entry['uid'] ?? null) === $viewer]), $board['players']),
+        ], $boards);
     }
 
     private function load(array $connection, string $resource): array
@@ -142,7 +152,8 @@ class FirestoreLeaderboards
                         preg_match('/^level(\d+)$/i', $levelId, $matches) === 1 => 'Level '.$matches[1],
                         default => Str::headline($levelId),
                     },
-                    'players' => array_map(fn ($entry) => ['name' => $entry['name'], 'highest_score' => $entry['highest_score']], $entries),
+                    // IDs stay in the private cache; presentation removes them before rendering.
+                    'players' => $entries,
                 ];
             }
 

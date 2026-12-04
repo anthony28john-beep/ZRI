@@ -21,7 +21,7 @@ class StudentScoreboardController extends Controller
             $unavailable = true;
         }
         try {
-            $leaderboards = app(FirestoreLeaderboards::class)->levels();
+            $leaderboards = app(FirestoreLeaderboards::class)->levels($request->user()->getAuthIdentifier());
         } catch (ScoreboardUnavailable) {
             $leaderboardsUnavailable = true;
         }
