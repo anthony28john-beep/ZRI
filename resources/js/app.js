@@ -3,6 +3,7 @@ import './home-motion';
 import './page-motion';
 import './notifications';
 import './interaction-motion';
+import './login-worker';
 
 window.addEventListener('pageshow', event => {
     if (event.persisted) { window.location.reload(); return; }

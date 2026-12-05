@@ -1,0 +1,66 @@
+/* Login-only illustration. Its final pose is the default, including without JavaScript. */
+body .login-experience .auth-container { max-width: 1120px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; overflow: visible; background: transparent; border: 0; box-shadow: none; }
+body .login-experience .brand-panel { padding: 32px 24px 24px; justify-content: flex-start; border-radius: 22px; background: linear-gradient(145deg, #252d35f5, #181e25f5); }
+body .login-experience .brand-badge { margin-bottom: 18px; font-size: 11px; }
+body .login-experience .brand-panel h1 { font-size: clamp(1.5rem, 8cqw, 2.5rem); letter-spacing: -.055em; overflow-wrap: normal; }
+body .login-experience .brand-panel > p { font-size: 15px; line-height: 1.7; max-width: 39ch; }
+body .login-experience .form-panel { position: relative; z-index: 2; align-self: center; padding: 44px 40px; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 3px solid var(--color-accent); border-radius: 20px; box-shadow: 0 24px 60px #0005; transform-origin: 50% 92%; }
+body .login-experience.is-login-opening .form-panel { pointer-events: none; will-change: transform, opacity; }
+.login-worker-scene { margin-top: auto; padding-top: 10px; min-width: 0; }
+.login-worker-art { overflow: hidden; }
+.login-worker-art > svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.login-worker-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #ffffff18; padding-top: 10px; color: #cbd4dc; font-size: 12px; line-height: 1.6; }
+.login-worker-caption > span { display: inline-flex; align-items: center; gap: 8px; }
+.login-worker-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: #f7c531; }
+.login-worker-skip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 4px; border: 0; border-radius: 4px; background: transparent; color: #f7d36b; font: inherit; cursor: pointer; }
+.login-worker-skip[hidden] { display: none; }
+.login-worker-skip:hover { color: #fff0bb; }
+.login-worker-skip:focus-visible { outline: 2px solid #f7d36b; outline-offset: 3px; }
+.worker-leg-back { transform-origin: 269px 207px; }
+.worker-leg-front { transform-origin: 239px 207px; }
+.worker-arm-carry { transform-origin: 221px 138px; }
+.worker-arm-greet { transform-origin: 284px 140px; }
+.worker-forearm { transform-origin: 299px 177px; }
+.worker-head { transform-origin: 255px 123px; }
+.worker-case-lid { transform-origin: 324px 253px; transform: rotate(-24deg); }
+@media (prefers-reduced-motion: no-preference) {
+    .login-worker-scene.is-animated .worker-arrival { animation: worker-arrive 1.4s cubic-bezier(.2,.65,.35,1) both; }
+    .login-worker-scene.is-animated .worker-body { animation: worker-step .35s ease-in-out 4; }
+    .login-worker-scene.is-animated .worker-leg-front { animation: worker-stride .7s ease-in-out 2; }
+    .login-worker-scene.is-animated .worker-leg-back { animation: worker-stride-back .7s ease-in-out 2; }
+    .login-worker-scene.is-animated .worker-toolbox { animation: worker-set-toolbox 2.5s ease-in-out both; }
+    .login-worker-scene.is-animated .worker-arm-greet { animation: worker-place 2.5s ease-in-out both; }
+    .login-worker-scene.is-animated .worker-forearm { animation: worker-wave .5s 2.7s ease-in-out 2; }
+    .login-worker-scene.is-animated .worker-head { animation: worker-nod .8s 2.7s ease-in-out both; }
+    .login-worker-scene.is-animated .worker-case-lid { animation: worker-open-case .55s 2s ease-out both; }
+    .login-worker-scene.is-animated .worker-case-glow { animation: worker-case-light 1.4s 2.1s ease-out both; }
+}
+@keyframes worker-arrive { from { transform: translateX(-190px); opacity: 0; } 15% { opacity: 1; } to { transform: translateX(0); opacity: 1; } }
+@keyframes worker-step { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes worker-stride { 0%,100% { transform: rotate(0); } 25% { transform: rotate(12deg); } 75% { transform: rotate(-12deg); } }
+@keyframes worker-stride-back { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+@keyframes worker-set-toolbox { 0%,45% { transform: translate(-30px, -65px); } 72% { transform: translate(-10px, -8px); } 80% { transform: translate(0, 1px); } 85%,100% { transform: translate(0, 0); } }
+@keyframes worker-place { 0%,45%,100% { transform: rotate(0); } 72% { transform: rotate(26deg); } 85% { transform: rotate(12deg); } }
+@keyframes worker-wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes worker-nod { 0%,100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+@keyframes worker-open-case { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+@keyframes worker-case-light { 0%,100% { opacity: 0; transform: translateY(0); } 35% { opacity: .55; transform: translateY(-4px); } 70% { opacity: .15; transform: translateY(-12px); } }
+@media (max-width: 760px) {
+    body .login-experience .auth-container { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 18px; }
+    body .login-experience .brand-panel { padding: 28px 26px 16px; }
+    body .login-experience .brand-panel h1 { font-size: clamp(1.5rem, 7.8cqw, 2.4rem); margin-bottom: 10px; }
+    body .login-experience .brand-panel > p { font-size: 14px; max-width: none; }
+    body .login-experience .form-panel { padding: 28px 26px; }
+    .login-worker-scene { padding-top: 0; }
+    .login-worker-art > svg { height: 166px; }
+    .login-worker-caption { font-size: 11px; padding-top: 4px; }
+}
+@media (max-width: 380px) {
+    body .login-experience .brand-panel, body .login-experience .form-panel { padding-left: 20px; padding-right: 20px; }
+    .login-worker-caption { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .login-worker-scene *, body .login-experience .form-panel { animation: none !important; }
+    .login-worker-skip { display: none; }
+}
+

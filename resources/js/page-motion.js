@@ -15,7 +15,7 @@ if (page && !document.querySelector('[data-home-motion]')) {
         '.th-section-heading', '.admin-home-section-heading', '.admin-home-guide',
     ].join(',');
     const candidates = [...page.querySelectorAll(selectors)].filter(element =>
-        !element.closest('.workspace-navbar, [role="alert"], .alert, dialog')
+        !element.closest('.workspace-navbar, [role="alert"], .alert, dialog, [data-login-experience]')
     );
     const candidateSet = new Set(candidates);
     // Reveal the outer panel once, rather than hiding its fields and rows independently.

@@ -3,7 +3,7 @@
 @section('title', 'Login | ZeroRiskInitiative')
 
 @section('content')
-<main id="main-content" tabindex="-1" class="page auth-background">
+<main id="main-content" tabindex="-1" class="page auth-background login-experience" data-login-experience data-login-instant="{{ $errors->any() || session('success') || old('email') ? 'true' : 'false' }}">
     <div class="auth-container">
         <section class="brand-panel">
             <div class="brand-badge">ZERO RISK SYSTEM</div>
@@ -16,6 +16,8 @@
                 Sign in to access your student or teacher dashboard
                 and continue your learning activities.
             </p>
+
+            @include('auth.partials.construction-worker')
         </section>
 
         <section class="form-panel">
@@ -51,7 +53,6 @@
                         value="{{ old('email') }}"
                         placeholder="Enter your email" autocomplete="email"
                         required
-                        autofocus
                     >
                 <x-field-error name="email" />
                 </div>
