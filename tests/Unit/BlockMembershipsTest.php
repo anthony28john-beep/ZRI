@@ -94,6 +94,8 @@ class BlockMembershipsTest extends TestCase
             'block_application' => ['id' => 'other-request', 'block_id' => 'b', 'requested_at' => now()->toIso8601String()]];
         $summary = $this->memberships->pendingNotificationsForTeacher('teacher');
         $this->assertSame(7, $summary['count']);
+        $this->assertCount(7, $summary['keys']);
+        $this->assertContains('application-request-1', $summary['keys']);
         $this->assertCount(5, $summary['items']);
         $this->assertSame(['Learner 7', 'Learner 6', 'Learner 5', 'Learner 4', 'Learner 3'], array_column($summary['items'], 'name'));
         $this->assertSame('Block A', $summary['items'][0]['block']);

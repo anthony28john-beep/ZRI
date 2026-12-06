@@ -10,6 +10,7 @@ use App\Services\FirebaseAccounts;
 use App\Services\FirestoreLeaderboards;
 use App\Services\FirestoreLevels;
 use App\Services\FirestoreScoreboard;
+use App\Services\NotificationReads;
 use Mockery;
 use Tests\TestCase;
 
@@ -35,6 +36,9 @@ class TeacherPortalTest extends TestCase
         $this->memberships = Mockery::mock(BlockMemberships::class);
         $this->memberships->shouldReceive('pendingNotificationsForTeacher')->andReturn(['count' => 0, 'items' => []])->byDefault();
         $this->app->instance(BlockMemberships::class, $this->memberships);
+        $reads = Mockery::mock(NotificationReads::class);
+        $reads->shouldReceive('forKeys')->andReturnUsing(fn ($uid, $keys) => array_fill_keys($keys, false));
+        $this->app->instance(NotificationReads::class, $reads);
         $this->identity = ['uid' => 'teacher-one', 'name' => 'Teacher One', 'email' => 'teacher@example.com', 'role' => 'teacher', 'email_verified' => true, 'must_change_password' => false, 'credential_version' => 'v1'];
         $accounts = Mockery::mock(FirebaseAccounts::class);
         $accounts->shouldReceive('identity')->with('teacher-one')->andReturnUsing(fn () => $this->identity);

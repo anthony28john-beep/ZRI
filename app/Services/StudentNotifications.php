@@ -43,6 +43,7 @@ class StudentNotifications
             $unavailable[] = 'Recent game attempts are temporarily unavailable.';
         }
 
-        return ['count' => count($items), 'items' => collect($items)->sortByDesc('sort')->take(10)->values()->all(), 'unavailable' => $unavailable];
+        return ['count' => count($items), 'items' => collect($items)->sortByDesc('sort')->take(10)->values()->all(),
+            'keys' => array_column($items, 'id'), 'unavailable' => $unavailable];
     }
 }

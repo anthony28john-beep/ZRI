@@ -147,7 +147,8 @@ class BlockMemberships
                     'id' => $application['id']];
             })->values()->all();
 
-        return ['count' => count($pending), 'items' => $items];
+        return ['count' => count($pending), 'items' => $items,
+            'keys' => array_values(array_map(fn ($profile) => 'application-'.$profile['block_application']['id'], $pending))];
     }
 
     public function forTeacher(string $uid): array

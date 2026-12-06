@@ -12,7 +12,7 @@
 <header class="workspace-navbar" data-workspace-role="{{ $role }}">
     <nav class="workspace-navbar-inner" aria-label="{{ $roleLabel }} navigation">
         <a class="workspace-brand" href="{{ route('dashboard') }}" aria-label="ZeroRiskInitiative {{ strtolower($roleLabel) }} home">
-            <span class="workspace-brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><path d="M7 8H24L8 23H23" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m7 5 3-3M20 27l3-3" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span class="workspace-brand-mark" aria-hidden="true"><img src="{{ asset('images/logo1.png').'?v='.filemtime(public_path('images/logo1.png')) }}" width="38" height="40" alt="" decoding="async"></span>
             <span class="workspace-brand-copy"><strong>ZeroRisk<span>Initiative</span></strong><small>{{ $roleLabel }} workspace</small></span>
         </a>
         <div class="workspace-desktop-links workspace-links">
@@ -27,7 +27,7 @@
         <div class="workspace-utilities">
         @if ($primaryLinks)<div class="workspace-primary-action workspace-links">@include('partials.workspace-links', ['links' => $primaryLinks])</div>@endif
         @if (in_array($role, ['student', 'teacher']))
-            <details class="workspace-notification-dropdown" data-navigation-dropdown data-notification-url="{{ route('notifications') }}" data-notification-owner="{{ hash('sha256', ($identity['uid'] ?? '').'|'.$role) }}" @if ($role === 'teacher') data-application-notifications @else data-student-notifications @endif>
+            <details class="workspace-notification-dropdown" data-navigation-dropdown data-notification-url="{{ route('notifications') }}" data-notification-read-url="{{ route('notifications.read') }}" data-notification-token="{{ csrf_token() }}" data-notification-owner="{{ hash('sha256', ($identity['uid'] ?? '').'|'.$role) }}" @if ($role === 'teacher') data-application-notifications @else data-student-notifications @endif>
                 @include('partials.notification-content', ['loading' => true])
             </details>
         @endif

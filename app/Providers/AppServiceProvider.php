@@ -44,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
         LaravelAuth::viaRequest('firebase', fn (Request $request) => $request->attributes->get('firebase_identity'));
         Password::defaults(fn () => Password::min(8)->letters()->numbers());
         RateLimiter::for('notifications', fn (Request $request) => Limit::perMinute(12)->by('notifications:'.$request->user()?->getAuthIdentifier()));
+        RateLimiter::for('notification-read', fn (Request $request) => Limit::perMinute(60)->by('notification-read:'.$request->user()?->getAuthIdentifier()));
         RateLimiter::for('login', fn (Request $request) => [
             Limit::perMinute(30)->by('login-ip:'.$request->ip()),
             Limit::perMinute(5)->by('login:'.hash('sha256', strtolower((string) $request->input('email')).'|'.$request->ip())),

@@ -39,6 +39,7 @@ Route::middleware('no.cache')->group(function () {
 
         Route::middleware('account.ready')->group(function () {
             Route::get('/notifications', NotificationController::class)->middleware(['role:student,teacher', 'throttle:notifications'])->name('notifications');
+            Route::post('/notifications/read', [NotificationController::class, 'markRead'])->middleware(['role:student,teacher', 'throttle:notification-read'])->name('notifications.read');
             Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
             Route::post('/admin/users', [AdminUserController::class, 'store'])->middleware(['role:admin', 'throttle:account'])->name('admin.users.store');
             Route::middleware('role:admin')->group(function () {

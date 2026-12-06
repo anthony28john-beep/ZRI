@@ -44,7 +44,7 @@ class AdminAccounts
         $target = $this->target($uid, $administrator);
         // Read relationships before the irreversible Auth operation. Failed reads stop deletion.
         $classes = $this->read('classes');
-        $updates = ['users/'.$uid => null, 'teacher_classes/'.$uid => null, 'student_notifications/'.$uid => null];
+        $updates = ['users/'.$uid => null, 'teacher_classes/'.$uid => null, 'student_notifications/'.$uid => null, 'notification_reads/'.$uid => null];
         if ($target['email'] !== '') {
             $invitationPath = 'student_invitations/'.StudentEnrollment::key($target['email']);
             $invitation = $this->read($invitationPath);
