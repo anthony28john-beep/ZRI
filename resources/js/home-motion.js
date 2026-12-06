@@ -49,7 +49,7 @@ if (home) {
     };
 
     hero?.addEventListener('pointermove', event => {
-        if (reducedMotion.matches || !finePointer.matches || !heroVisible || document.hidden) return;
+        if (!menu || reducedMotion.matches || !finePointer.matches || !heroVisible || document.hidden) return;
         const bounds = hero.getBoundingClientRect();
         x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 14;
         y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 10;

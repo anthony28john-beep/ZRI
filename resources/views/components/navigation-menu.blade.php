@@ -1,4 +1,4 @@
-@props(['label' => 'Navigation'])
+@props(['label' => 'Navigation', 'caption' => null])
 
 <details {{ $attributes->class(['navigation-dropdown']) }} data-navigation-dropdown>
     <summary class="navigation-toggle" aria-label="{{ $label }}">
@@ -8,7 +8,7 @@
     </summary>
     <div class="navigation-panel">
         <x-panel-close />
-        <p class="navigation-panel-heading">{{ $label }}</p>
+        <div class="navigation-panel-heading"><strong>Your workspace</strong>@if ($caption)<small>{{ $caption }}</small>@endif</div>
         {{ $slot }}
     </div>
 </details>

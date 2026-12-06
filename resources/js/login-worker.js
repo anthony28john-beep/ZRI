@@ -67,5 +67,10 @@ if (login) {
     });
     // Feedback and restored credentials must be visible immediately after a failed sign-in.
     finish();
-    if (login.dataset.loginInstant !== 'true') play();
+    let entranceSeen = false;
+    try {
+        entranceSeen = sessionStorage.getItem('zri-login-entrance-seen') === 'true';
+        sessionStorage.setItem('zri-login-entrance-seen', 'true');
+    } catch { /* Without browser storage, the skippable entrance still works. */ }
+    if (login.dataset.loginInstant !== 'true' && !entranceSeen) play();
 }

@@ -146,7 +146,7 @@ class TeacherPortalTest extends TestCase
         $this->classes->shouldReceive('forTeacher')->with('teacher-one')->andReturn([]);
         $this->signIn()->get('/dashboard')->assertRedirect('/teacher');
         $this->get('/teacher')->assertOk()->assertSee('No classes have been assigned')
-            ->assertSeeInOrder(['Home', 'Students', 'Progress', 'Leaderboard', 'Account Information', 'Log Out']);
+            ->assertSeeInOrder(['Overview', 'Students', 'Progress', 'Leaderboard', 'Class tools', 'Import Students', 'Block Applications', 'Account Information', 'Log Out']);
     }
 
     public function test_assigned_results_render_home_search_progress_details_and_leaderboard(): void

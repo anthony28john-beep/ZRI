@@ -36,7 +36,7 @@ class AdminNavigationTest extends TestCase
     public function test_admin_home_is_a_landing_page_with_navigation_and_working_shortcuts(): void
     {
         $this->signIn()->get('/dashboard')->assertOk()->assertSee('Admin User')
-            ->assertSeeInOrder(['Home', 'Create Account', 'Manage Classes', 'Log Out'])
+            ->assertSeeInOrder(['Overview', 'Accounts', 'Classes', 'Activations', 'Create Account', 'Log Out'])
             ->assertSee('Build your classroom in three steps')->assertSee('Blocks available for student enrollment')->assertSee('Pending Activations')
             ->assertSee('href="'.route('dashboard').'" class="admin-nav-link is-active"', false)
             ->assertSee('href="'.route('admin.users.create').'"', false)
@@ -45,7 +45,7 @@ class AdminNavigationTest extends TestCase
 
     public function test_create_account_page_keeps_account_fields_and_highlights_its_navigation(): void
     {
-        $this->signIn()->get('/admin/users/create')->assertOk()->assertSee('Add New Account')->assertSee('Pending Activations')
+        $this->signIn()->get('/admin/users/create')->assertOk()->assertSee('Add New Account')->assertSee('Activations')
             ->assertSee('name="name"', false)->assertSee('name="email"', false)->assertSee('name="role"', false)
             ->assertDontSee('name="block_id"', false)->assertSee('value="student"', false)->assertSee('name="password"', false)->assertSee('name="password_confirmation"', false)
             ->assertDontSee('class="admin-profile"', false)->assertDontSee('Account administrator')->assertSee('Account creation guidance')

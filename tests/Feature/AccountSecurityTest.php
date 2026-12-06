@@ -65,7 +65,7 @@ class AccountSecurityTest extends TestCase
     public function test_student_navigation_and_game_pages_are_available_only_to_students(): void
     {
         $this->signedIn()->get('/dashboard')->assertOk()
-            ->assertSeeInOrder(['Home', 'Download Game', 'About the Game', 'Scoreboard', 'Account Information', 'Log Out'])
+            ->assertSeeInOrder(['Home', 'About the Game', 'Scoreboard', 'Download Game', 'Account Information', 'Log Out'])
             ->assertSee('class="portal-logout"', false)->assertDontSee('class="logout-form"', false);
         $game = $this->get('/student/play-game')->assertOk();
         $game->assertSee('Download Game')->assertSee('Get ready in three steps')

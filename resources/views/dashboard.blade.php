@@ -20,7 +20,6 @@
                 @if ($heroImage && is_file(public_path($heroImage)))
                     <img src="{{ asset($heroImage).'?v='.filemtime(public_path($heroImage)) }}" alt="" fetchpriority="high">
                 @endif
-                <div class="game-ambient-menu"><span>START</span><span>SETTINGS</span><span>LEVELS</span><span>CREDITS</span><span>EXIT</span></div>
             </div>
             <div class="game-container game-hero-inner">
                 <div class="game-hero-copy">
@@ -28,24 +27,20 @@
                     <h1 id="game-title">ZeroRisk<span>Initiative</span></h1>
                     <p class="game-tagline">A GAME FOR A SAFER TOMORROW</p>
                     <p class="game-hero-description">
-                        Step into a world where every choice matters.<br>
-                        Play, complete missions, and learn real-life skills that
-                        help you make safer decisions &mdash; online and offline.
+                        Explore realistic construction sites, spot hazards,
+                        and practice safer choices through hands-on missions.
                     </p>
                     <div class="game-hero-actions">
                         <a href="{{ route('student.play-game') }}" class="game-button game-button-primary">
-                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M7 7h10c2 0 3 2 4 5l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5c1-3 2-5 4-5Z"/>
-                                <path d="M7 10v5m-2.5-2.5h5M16 11h.01M18 14h.01"/>
-                            </svg>
-                            Play Now
+                            <x-nav-icon name="download" />
+                            Download Game
                             <span class="game-button-arrow" aria-hidden="true">&rarr;</span>
                         </a>
                         <a href="{{ route('student.about-game') }}" class="game-button game-button-outline">
                             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/>
                             </svg>
-                            Learn More
+                            How to play
                         </a>
                     </div>
                 </div>

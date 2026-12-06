@@ -5,19 +5,27 @@
     $roleLabel = $role === 'admin' ? 'Administrator' : ucfirst($role);
     $accountActive = $role !== 'admin' && request()->routeIs($role.'.account*');
     $initials = collect(preg_split('/\s+/u', trim($fullName)))->filter()->take(2)->map(fn ($part) => \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($part, 0, 1)))->implode('');
+    $mainLinks = array_values(array_filter($links, fn ($link) => !($link['primary'] ?? false) && !($link['tool'] ?? false)));
+    $toolLinks = array_values(array_filter($links, fn ($link) => $link['tool'] ?? false));
+    $primaryLinks = array_values(array_filter($links, fn ($link) => $link['primary'] ?? false));
 @endphp
-<header class="workspace-navbar">
-    <nav class="workspace-navbar-inner {{ in_array($role, ['teacher', 'student']) ? 'workspace-teacher-nav' : '' }}" aria-label="{{ $roleLabel }} navigation">
+<header class="workspace-navbar" data-workspace-role="{{ $role }}">
+    <nav class="workspace-navbar-inner" aria-label="{{ $roleLabel }} navigation">
         <a class="workspace-brand" href="{{ route('dashboard') }}" aria-label="ZeroRiskInitiative {{ strtolower($roleLabel) }} home">
-            <span>ZeroRisk<span>Initiative</span></span>
-            <small>{{ $roleLabel }} workspace</small>
+            <span class="workspace-brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><path d="M7 8H24L8 23H23" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m7 5 3-3M20 27l3-3" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span class="workspace-brand-copy"><strong>ZeroRisk<span>Initiative</span></strong><small>{{ $roleLabel }} workspace</small></span>
         </a>
         <div class="workspace-desktop-links workspace-links">
-            @include('partials.workspace-links')
+            @include('partials.workspace-links', ['links' => $mainLinks])
+            @if ($toolLinks)
+                <details class="workspace-class-tools" data-navigation-dropdown>
+                    <summary class="workspace-tools-toggle {{ collect($toolLinks)->contains('active', true) ? 'is-active' : '' }}">Class tools <span class="workspace-count" data-application-count hidden></span><svg class="navigation-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary>
+                    <div class="workspace-tools-panel"><x-panel-close /><p class="workspace-tools-heading">Class management</p><div class="workspace-links">@include('partials.workspace-links', ['links' => $toolLinks, 'descriptions' => true])</div></div>
+                </details>
+            @endif
         </div>
-        <x-navigation-menu :label="$roleLabel.' navigation'" class="workspace-mobile-menu">
-            <div class="workspace-links">@include('partials.workspace-links')</div>
-        </x-navigation-menu>
+        <div class="workspace-utilities">
+        @if ($primaryLinks)<div class="workspace-primary-action workspace-links">@include('partials.workspace-links', ['links' => $primaryLinks])</div>@endif
         @if (in_array($role, ['student', 'teacher']))
             <details class="workspace-notification-dropdown" data-navigation-dropdown data-notification-url="{{ route('notifications') }}" data-notification-owner="{{ hash('sha256', ($identity['uid'] ?? '').'|'.$role) }}" @if ($role === 'teacher') data-application-notifications @else data-student-notifications @endif>
                 @include('partials.notification-content', ['loading' => true])
@@ -47,5 +55,12 @@
                 </form>
             </div>
         </details>
+        <x-navigation-menu :label="$roleLabel.' navigation'" :caption="$roleLabel.' navigation'" class="workspace-mobile-menu">
+            <div class="workspace-links">@include('partials.workspace-links', ['links' => $mainLinks, 'descriptions' => true])</div>
+            @if ($toolLinks)<p class="workspace-mobile-group">Class tools</p><div class="workspace-links">@include('partials.workspace-links', ['links' => $toolLinks, 'descriptions' => true])</div>@endif
+            @if ($primaryLinks)<div class="workspace-mobile-primary workspace-links">@include('partials.workspace-links', ['links' => $primaryLinks])</div>@endif
+        </x-navigation-menu>
+        </div>
     </nav>
 </header>
+<div class="workspace-menu-backdrop" aria-hidden="true"></div>

@@ -48,6 +48,22 @@
     @if ($summary['unavailable'])<div class="tp-notice" role="status">Results for {{ $summary['unavailable'] }} student(s) are temporarily unavailable. They are excluded from progress totals and rankings. Refresh to try again.</div>@endif
 @endif
 
+@if ($selectedClass)
+    <section class="tp-panel th-follow-ups" aria-labelledby="teacher-follow-ups-heading">
+        <div class="tp-section-heading"><div><span class="tp-eyebrow">{{ $levels[$level] }} FOLLOW-UPS</span><h2 id="teacher-follow-ups-heading">Students to follow up</h2></div><a class="tp-link" href="{{ route('teacher.progress', $classQuery) }}">View level progress &rarr;</a></div>
+        <div class="tp-table-wrap"><table class="tp-table"><thead><tr><th scope="col">Student</th><th scope="col">Learning status</th><th scope="col">Details</th></tr></thead><tbody>
+            @php($followUps = array_filter($students, fn ($student) => $student['unavailable'] || ! (collect($student['results']['rows'] ?? [])->firstWhere('id', $level)['completed'] ?? false)))
+            @forelse ($followUps as $student)
+                @php($followUpLevel = collect($student['results']['rows'] ?? [])->firstWhere('id', $level))
+                <tr><td>{{ $student['name'] }}</td><td><span class="tp-status">{{ $student['unavailable'] ? 'Results unavailable' : (($followUpLevel['status'] ?? 'Not played') === 'Not played' ? $levels[$level].' not started' : $levels[$level].' incomplete') }}</span></td><td><a class="tp-link" href="{{ route('teacher.students.show', ['student' => $student['uid']] + $classQuery) }}">View results</a></td></tr>
+            @empty
+                <tr><td colspan="3">{{ $summary['assigned'] ? 'Everyone has completed '.$levels[$level].'. Great progress!' : 'No students assigned to this class yet.' }}</td></tr>
+            @endforelse
+        </tbody></table></div>
+    </section>
+    <p class="tp-footnote">Class results include only students assigned to this class. Game results refresh at most once per minute.</p>
+@endif
+
 <section class="th-tools" aria-labelledby="teacher-tools-heading">
     <div class="th-section-heading"><div><span class="tp-eyebrow">YOUR WORKSPACE</span><h2 id="teacher-tools-heading">Where would you like to start?</h2></div><p>Keep your classroom moving forward.</p></div>
     <div class="th-tool-grid">
@@ -68,19 +84,4 @@
     </div>
 </section>
 
-@if ($selectedClass)
-    <section class="tp-panel th-follow-ups" aria-labelledby="teacher-follow-ups-heading">
-        <div class="tp-section-heading"><div><span class="tp-eyebrow">{{ $levels[$level] }} FOLLOW-UPS</span><h2 id="teacher-follow-ups-heading">Students to follow up</h2></div><a class="tp-link" href="{{ route('teacher.progress', $classQuery) }}">View level progress &rarr;</a></div>
-        <div class="tp-table-wrap"><table class="tp-table"><thead><tr><th scope="col">Student</th><th scope="col">Learning status</th><th scope="col">Details</th></tr></thead><tbody>
-            @php($followUps = array_filter($students, fn ($student) => $student['unavailable'] || ! (collect($student['results']['rows'] ?? [])->firstWhere('id', $level)['completed'] ?? false)))
-            @forelse ($followUps as $student)
-                @php($followUpLevel = collect($student['results']['rows'] ?? [])->firstWhere('id', $level))
-                <tr><td>{{ $student['name'] }}</td><td><span class="tp-status">{{ $student['unavailable'] ? 'Results unavailable' : (($followUpLevel['status'] ?? 'Not played') === 'Not played' ? $levels[$level].' not started' : $levels[$level].' incomplete') }}</span></td><td><a class="tp-link" href="{{ route('teacher.students.show', ['student' => $student['uid']] + $classQuery) }}">View results</a></td></tr>
-            @empty
-                <tr><td colspan="3">{{ $summary['assigned'] ? 'Everyone has completed '.$levels[$level].'. Great progress!' : 'No students assigned to this class yet.' }}</td></tr>
-            @endforelse
-        </tbody></table></div>
-    </section>
-    <p class="tp-footnote">Class results include only students assigned to this class. Game results refresh at most once per minute.</p>
-@endif
 <footer class="th-footer">ZeroRiskInitiative &middot; Better choices. Lower risks.</footer>
