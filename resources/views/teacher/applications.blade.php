@@ -3,7 +3,7 @@
 @section('content')
 @include('teacher.partials.navbar')
 <main id="main-content" tabindex="-1" class="tp-shell">
-    <header class="tp-heading"><div><span class="tp-eyebrow">YOUR CLASSROOMS</span><h1>Block Applications</h1><p>Review students who want to join your assigned blocks. Accepting adds them to the block and your class roster.</p></div></header>
+    <header class="tp-heading"><div><span class="tp-eyebrow">YOUR CLASSROOMS</span><h1>Block Applications</h1><p>Accept or decline block requests.</p></div></header>
     @include('partials.messages')
     @if ($unavailable)
         <section class="tp-panel tp-empty"><h2>Applications temporarily unavailable</h2><p>Please refresh this page to try again.</p><a class="button" href="{{ route('teacher.applications') }}">Try Again</a></section>

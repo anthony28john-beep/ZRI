@@ -185,7 +185,7 @@ class StudentEnrollmentFlowTest extends TestCase
     public function test_teacher_without_assigned_blocks_gets_guidance_and_no_enabled_upload(): void
     {
         $this->data['classes'] = [];
-        $this->signIn()->get('/teacher/students/import')->assertOk()->assertSee('No blocks are assigned to you yet')->assertSee('disabled', false);
+        $this->signIn()->get('/teacher/students/import')->assertOk()->assertSee('No blocks assigned')->assertSee('disabled', false);
     }
 
     public function test_teacher_report_rechecks_ownership_after_preview(): void

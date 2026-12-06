@@ -4,16 +4,16 @@
 @include('teacher.partials.navbar')
 <main id="main-content" tabindex="-1" class="tp-shell">
     <a class="tp-link" href="{{ route('teacher.students', ['class' => $classroom['id']]) }}">&larr; Back to class roster</a>
-    <header class="tp-heading"><div><span class="tp-eyebrow">CLASS MEMBERSHIP</span><h1>Remove student?</h1><p>Review the membership below before confirming.</p></div></header>
+    <header class="tp-heading"><div><span class="tp-eyebrow">CLASS MEMBERSHIP</span><h1>Remove student?</h1><p>Confirm the student and class.</p></div></header>
     @include('partials.messages')
     <section class="tp-panel tp-removal-panel" aria-labelledby="remove-student-heading">
         <h2 id="remove-student-heading">{{ $student['name'] }}</h2>
         <p class="tp-caption">{{ $classroom['name'] }}</p>
         <div class="tp-notice">
             @if (isset($classroom['block_id']))
-                This student will leave this block and all class rosters that use it. They can apply to a block again, subject to teacher approval.
+                Removes the student from this block and its class rosters. Rejoining requires teacher approval.
             @else
-                This student will be removed from this class's individual roster. Other class and block memberships will stay in place.
+                Removes the student from this roster only. Other memberships stay unchanged.
             @endif
             Their account and all game scores will be kept.
         </div>

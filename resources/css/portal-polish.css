@@ -10,6 +10,11 @@ body :is(.teacher-home .th-hero, .admin-home-hero) { gap: 32px; padding: 32px; }
 body :is(.teacher-home h1, .admin-home-intro h1) { font-size: clamp(28px, 3.1vw, 42px); letter-spacing: -1.3px; }
 body .th-greeting { margin-top: 20px; }
 body .th-follow-ups { margin-top: 24px; }
+body .teacher-home .th-tool-number { margin-bottom: 10px; }
+body .teacher-home .th-tool h3 { margin-top: 0; }
+body .teacher-home .th-tool p { margin: 8px 0 16px; }
+.enrollment-help > summary { min-height: 44px; display: list-item; padding-block: 10px; font-size: 16px; font-weight: 650; cursor: pointer; }
+.enrollment-help > summary:focus-visible { outline: 3px solid var(--color-link); outline-offset: 4px; }
 body .th-overview-note { font-size: 12px; }
 body :is(.th-tool, .admin-action-card) { padding: 26px; }
 body .admin-activation-shortcut { border-top: 3px solid var(--color-accent); }

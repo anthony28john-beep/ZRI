@@ -13,8 +13,7 @@
             </h1>
 
             <p>
-                Sign in to access your student or teacher dashboard
-                and continue your learning activities.
+                Sign in to your learning workspace.
             </p>
 
             @include('auth.partials.construction-worker')
@@ -22,7 +21,7 @@
 
         <section class="form-panel">
             <h2>Welcome Back</h2>
-            <p class="subtitle">Enter your account information.</p>
+            <p class="subtitle">Sign in to continue.</p>
 
             @if (session('success'))
                 <div class="alert alert-success">

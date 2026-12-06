@@ -124,7 +124,7 @@ class TeacherPortalTest extends TestCase
         ]);
         $this->signIn()->get('/teacher/leaderboard?level=level1&global_level=Level%202')->assertOk()
             ->assertSee('Ada Player')->assertSee('Global Two')->assertDontSee('Global One')
-            ->assertSee('Class leaderboard level')->assertSee('All-student leaderboard level')
+            ->assertSee('Class level')->assertSee('All-student level')
             ->assertViewHas('level', 'level1')->assertViewHas('globalLevel', 'Level 2')
             ->assertViewHas('leaders', [['name' => 'Ada Player', 'highest_score' => 27]]);
     }
@@ -192,7 +192,7 @@ class TeacherPortalTest extends TestCase
         $this->scores->shouldReceive('forPlayer')->with('ada')->andReturn($this->results());
         $this->scores->shouldReceive('forPlayer')->with('ben')->andReturn($this->results(false));
         $this->catalog->shouldReceive('available')->andThrow(new ScoreboardUnavailable('Private details'));
-        $this->signIn()->get('/teacher/progress')->assertOk()->assertSee('Available levels could not be refreshed')
+        $this->signIn()->get('/teacher/progress')->assertOk()->assertSee('Level list unavailable')
             ->assertSee('Level 1 progress')->assertDontSee('Private details');
         $this->get('/teacher/progress?level=level2')->assertStatus(503)->assertSee('Try Again');
     }

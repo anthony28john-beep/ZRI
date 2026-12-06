@@ -3,7 +3,7 @@
         <div>
             <span class="tp-eyebrow">ALL STUDENTS</span>
             <h2 id="all-students-heading">Leaderboards by Level</h2>
-            <p class="tp-caption">Highest scores across all blocks. Your selected class does not restrict this section.</p>
+            <p class="tp-caption">Highest scores across all blocks.</p>
         </div>
         <a class="tp-link" href="{{ route('teacher.leaderboard', request()->only('class', 'level', 'global_level')) }}#all-students-heading">Refresh &rarr;</a>
     </div>
@@ -14,8 +14,8 @@
         <form method="GET" action="{{ route('teacher.leaderboard') }}#all-students-heading" class="tp-toolbar">
             @if ($selectedClass)<input type="hidden" name="class" value="{{ $selectedClass['id'] }}">@endif
             <input type="hidden" name="level" value="{{ $level }}">
-            <div><label for="global-level">All-student leaderboard level</label><select id="global-level" name="global_level"><option value="">All levels</option>@foreach ($globalLevels as $name)<option value="{{ $name }}" @selected($globalLevel === $name)>{{ $name }}</option>@endforeach</select></div>
-            <button class="button" type="submit">Update all-student leaderboard</button>
+            <div><label for="global-level">All-student level</label><select id="global-level" name="global_level"><option value="">All levels</option>@foreach ($globalLevels as $name)<option value="{{ $name }}" @selected($globalLevel === $name)>{{ $name }}</option>@endforeach</select></div>
+            <button class="button" type="submit">Update all students</button>
         </form>
         @forelse ($leaderboards as $board)
             <section class="tp-panel tp-leaderboard" aria-labelledby="all-level-{{ $loop->index }}">
