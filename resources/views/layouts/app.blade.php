@@ -6,6 +6,7 @@
     <meta name="google-site-verification" content="oU6uX_Uk6xKGdQigeK5OvPSf52OD5BNlNGffBz9Dxsc" />
 
     <title>@yield('title', 'ZeroRiskInitiative')</title>
+    @yield('head')
 
     
     @include('partials.theme-init')

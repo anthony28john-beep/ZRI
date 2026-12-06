@@ -2,6 +2,10 @@
 
 @section('title', 'Login | ZeroRiskInitiative')
 
+@section('head')
+<link rel="preload" as="image" href="{{ Vite::asset('resources/images/auth-background.webp') }}" type="image/webp" fetchpriority="high">
+@endsection
+
 @section('content')
 <main id="main-content" tabindex="-1" class="page auth-background login-experience" data-login-experience data-login-instant="{{ $errors->any() || session('success') || old('email') ? 'true' : 'false' }}">
     <div class="auth-container">
