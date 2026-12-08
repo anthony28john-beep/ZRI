@@ -64,6 +64,7 @@ Route::middleware('no.cache')->group(function () {
             Route::middleware('account.ready')->group(function () {
                 Route::view('/student/play-game', 'student.play-game')->name('student.play-game');
                 Route::view('/student/about-game', 'student.about-game')->name('student.about-game');
+                Route::view('/student/learning-hub', 'student.learning-hub')->name('student.learning-hub');
                 Route::get('/student/scoreboard', [StudentScoreboardController::class, 'show'])->name('student.scoreboard');
                 Route::post('/student/block/application', [BlockMembershipController::class, 'apply'])->middleware('throttle:account')->name('student.block.apply');
                 Route::delete('/student/block/application', [BlockMembershipController::class, 'cancel'])->middleware('throttle:account')->name('student.block.cancel');

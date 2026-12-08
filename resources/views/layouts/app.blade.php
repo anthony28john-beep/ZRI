@@ -12,8 +12,9 @@
     @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="site-layout">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     @yield('content')
+    @include('partials.footer')
 </body>
 </html>

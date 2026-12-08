@@ -13,6 +13,7 @@ if (page && !document.querySelector('[data-home-motion]')) {
         '.download-art', '.download-details', '.download-start', '.scoreboard-results',
         '.activation-summary > div', '.enrollment-workflow > li', '.th-class-picker',
         '.th-section-heading', '.admin-home-section-heading', '.admin-home-guide',
+        '.learning-heading', '.learning-lesson',
     ].join(',');
     const candidates = [...page.querySelectorAll(selectors)].filter(element =>
         !element.closest('.workspace-navbar, [role="alert"], .alert, dialog, [data-login-experience]')

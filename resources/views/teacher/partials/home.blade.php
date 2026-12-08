@@ -81,5 +81,3 @@
         @endforeach
     </div>
 </section>
-
-<footer class="th-footer">ZeroRiskInitiative &middot; Better choices. Lower risks.</footer>

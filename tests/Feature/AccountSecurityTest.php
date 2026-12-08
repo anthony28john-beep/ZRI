@@ -65,7 +65,7 @@ class AccountSecurityTest extends TestCase
     public function test_student_navigation_and_game_pages_are_available_only_to_students(): void
     {
         $this->signedIn()->get('/dashboard')->assertOk()
-            ->assertSeeInOrder(['Home', 'About the Game', 'Scoreboard', 'Download Game', 'Account Information', 'Log Out'])
+            ->assertSeeInOrder(['Home', 'Learning Hub', 'About the Game', 'Scoreboard', 'Download Game', 'Account Information', 'Log Out'])
             ->assertSee('class="portal-logout"', false)->assertDontSee('class="logout-form"', false);
         $game = $this->get('/student/play-game')->assertOk();
         $game->assertSee('Download Game')->assertSee('Get ready in three steps')
@@ -85,6 +85,27 @@ class AccountSecurityTest extends TestCase
             $this->signedIn($role)->get('/student/about-game')->assertForbidden();
             $this->get('/student/scoreboard')->assertForbidden();
         }
+    }
+
+    public function test_learning_hub_shows_the_lesson_and_images_only_to_ready_students(): void
+    {
+        $this->get('/student/learning-hub')->assertRedirect('/login');
+        $this->signedIn()->get('/student/learning-hub')->assertOk()
+            ->assertSee('Learning Hub | ZeroRiskInitiative')->assertSee('First Shift')->assertSee('Fatal Four')
+            ->assertSee('Level 1 turns theory into practice.')->assertSee('Speed never outranks a life here.')
+            ->assertSee('images/lessons/LevelOne1.webp')->assertSee('images/lessons/LevelOne2.webp')->assertSee('images/lessons/LevelOne3.webp')
+            ->assertSee('Live Wire')->assertSee('Electrical')->assertSee("Electricity doesn't give second chances.", false)
+            ->assertSee('Six electrical hazards hide across the site in about twelve minutes.')
+            ->assertSee('images/lessons/LevelTwo1.webp')->assertSee('images/lessons/LevelTwo2.webp')
+            ->assertSee('High Rise')->assertSee('Work at Height')->assertSee('Gravity always wins.')
+            ->assertSee('fall protection is non-negotiable.')
+            ->assertSee('images/lessons/LevelThree1.webp')->assertSee('images/lessons/LevelThree2.webp')->assertSee('images/lessons/LevelThree3.webp')
+            ->assertSee('href="'.route('student.learning-hub').'" class="portal-nav-link active"', false);
+        foreach (['teacher', 'admin'] as $role) {
+            $this->signedIn($role)->get('/student/learning-hub')->assertForbidden();
+        }
+        $this->identity['email_verified'] = false;
+        $this->signedIn()->get('/student/learning-hub')->assertRedirect('/verify-email');
     }
 
     public function test_public_authentication_pages_render(): void

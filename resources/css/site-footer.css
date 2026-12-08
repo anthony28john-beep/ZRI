@@ -1,0 +1,44 @@
+body.site-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+body.site-layout > :is(main, .student-dashboard, .admin-page, .account-page) {
+    flex: 1 0 auto;
+    min-height: 0;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    border-top: 2px solid var(--color-accent);
+    color: var(--color-nav-muted);
+    background: var(--color-nav-background);
+}
+
+.site-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 26px 28px max(26px, env(safe-area-inset-bottom));
+    font-size: .8125rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.site-footer-identity, .site-footer-meta { min-width: 0; }
+.site-footer .site-footer-brand { margin-bottom: 3px; color: var(--color-nav-text); font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.site-footer-brand span { color: var(--color-accent-light); }
+.site-footer-meta { text-align: right; }
+.site-footer-meta > p { color: var(--color-nav-text); }
+.site-footer-meta small { display: block; margin-top: 3px; font-size: .75rem; }
+
+@media (max-width: 600px) {
+    .site-footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; padding-inline: 20px; }
+    .site-footer-meta { text-align: left; }
+}

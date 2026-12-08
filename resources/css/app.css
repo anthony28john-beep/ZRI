@@ -17,6 +17,8 @@
 @import './interaction-motion.css';
 @import './login-worker.css';
 @import './portal-polish.css';
+@import './learning-hub.css';
+@import './site-footer.css';
 
 :root {
     --theme-color-scheme: light;
@@ -414,7 +416,6 @@
     .admin-page button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
     .admin-page .admin-messages .alert { padding: 16px 20px; }
     .admin-page .admin-messages ul { padding-left: 18px; }
-    .admin-page .admin-footer { margin-top: 30px; color: var(--color-muted); font-size: 11px; text-align: center; letter-spacing: 0.3px; }
 
     @media (max-width: 960px) {
         .admin-page .admin-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }

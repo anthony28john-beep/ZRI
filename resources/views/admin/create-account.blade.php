@@ -119,7 +119,6 @@
                 </form>
             </section>
         </div>
-        <footer class="admin-footer">ZeroRiskInitiative &middot; Administration workspace</footer>
     </main>
 </div>
 

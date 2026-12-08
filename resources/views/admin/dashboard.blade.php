@@ -70,7 +70,6 @@
                 <li><span class="admin-setup-number" aria-hidden="true">03</span><div><h3>Connect the classroom</h3><p>Assign a block to a teacher. Its students join the class roster automatically.</p><a href="{{ route('admin.classes') }}">Assign a teacher &rarr;</a></div></li>
             </ol>
         </section>
-        <footer class="admin-footer">ZeroRiskInitiative &middot; Better choices. Lower risks.</footer>
     </main>
 </div>
 @endsection
