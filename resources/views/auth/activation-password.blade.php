@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 @section('title', 'Set Your Password | ZeroRiskInitiative')
 @section('content')
 <main id="main-content" tabindex="-1" class="page"><div class="auth-container">

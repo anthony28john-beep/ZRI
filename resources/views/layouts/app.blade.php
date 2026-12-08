@@ -15,6 +15,8 @@
 <body class="site-layout">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     @yield('content')
-    @include('partials.footer')
+    @if ($showFooter ?? true)
+        @include('partials.footer')
+    @endif
 </body>
 </html>
