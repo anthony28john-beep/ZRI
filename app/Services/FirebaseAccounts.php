@@ -172,7 +172,7 @@ class FirebaseAccounts
                 'must_change_password' => isset($changes['password']) ? false : $user['must_change_password'],
             ]);
             session()->put('firebase_user', $updated);
-            session()->regenerate();
+            session()->regenerate(true);
             try {
                 $this->database->getReference('users/'.$user['uid'])->update([
                     'email' => $record->email, 'must_change_password' => $updated['must_change_password'],

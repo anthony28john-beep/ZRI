@@ -80,7 +80,9 @@ try {
     assert.ok(csrf, 'Expected a CSRF token.');
     const setCookies = login.headers.getSetCookie();
     assert.ok(setCookies.some(cookie => /;\s*secure/i.test(cookie)), 'Expected secure session cookies.');
+    assert.equal(setCookies.length, 2, 'Redis sessions should send only the session identifier and XSRF cookies, with no session-payload cookie.');
     const cookies = setCookies.map(cookie => cookie.split(';')[0]).join('; ');
+    assert.ok(Buffer.byteLength(cookies) < 2048, 'The request Cookie header should remain small.');
     const asset = html.match(/href="([^"]+\/build\/assets\/[^"?]+\.css[^\"]*)"/)?.[1];
     assert.ok(asset, 'Expected a built CSS asset.');
     const css = await fetch(`${bases[0]}${new URL(asset).pathname}`);
@@ -97,9 +99,26 @@ try {
             method: 'POST', headers: { ...headers, Cookie: cookies, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams({ _token: csrf, email: 'not-an-email', password: '' }),
         });
-        assert.equal(response.status, attempt < 5 ? 422 : 429, 'Expected shared cookie sessions and Redis throttling across instances.');
+        assert.equal(response.status, attempt < 5 ? 422 : 429, 'Expected shared Redis sessions and throttling across instances.');
     }
-    console.log('PASS: CSRF session survives instance changes; login limits are shared through Redis');
+    console.log('PASS: encrypted Redis sessions preserve CSRF across instances; login limits are shared through Redis');
+
+    // Invalid input stops before Firebase and creates flash data larger than a browser cookie can hold.
+    const largeEmail = `session-regression-${'x'.repeat(6000)}@example.test`;
+    const rejected = await fetch(`${bases[0]}/forgot-password`, {
+        method: 'POST', redirect: 'manual',
+        headers: { ...headers, Cookie: cookies, Accept: 'text/html', 'Content-Type': 'application/x-www-form-urlencoded', Referer: `${bases[0]}/forgot-password` },
+        body: new URLSearchParams({ _token: csrf, email: largeEmail }),
+    });
+    assert.equal(rejected.status, 302);
+    const refreshedCookies = rejected.headers.getSetCookie();
+    assert.equal(refreshedCookies.length, 2, 'Large flash data must stay in Redis, not an extra browser cookie.');
+    const recoveryCookies = refreshedCookies.map(cookie => cookie.split(';')[0]).join('; ');
+    assert.ok(Buffer.byteLength(recoveryCookies) < 2048, 'Large flash data must not enlarge request headers.');
+    const recovery = await fetch(`${bases[1]}/forgot-password`, { headers: { ...headers, Cookie: recoveryCookies } });
+    assert.equal(recovery.status, 200);
+    assert.ok((await recovery.text()).includes(largeEmail), 'The second instance must recover encrypted session flash data from Redis.');
+    console.log('PASS: large validation flash data survives instance changes without oversized cookies');
 } catch (error) {
     console.error(`FAIL: ${error.message}`);
     for (const container of containers.filter(container => !container.endsWith('-redis'))) {

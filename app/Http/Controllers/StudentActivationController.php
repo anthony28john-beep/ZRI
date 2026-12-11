@@ -31,7 +31,7 @@ class StudentActivationController extends Controller
         } catch (AccountException $exception) {
             return redirect()->route('new-user')->withErrors(['email' => $exception->getMessage()]);
         }
-        $request->session()->regenerate();
+        $request->session()->regenerate(true);
         $request->session()->forget('firebase_user');
         $request->session()->put('student_activation', ['email' => $email, 'token' => $data['token'], 'expires_at' => now()->addMinutes(15)->timestamp]);
 

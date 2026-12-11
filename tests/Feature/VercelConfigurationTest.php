@@ -16,7 +16,8 @@ class VercelConfigurationTest extends TestCase
             'FIREBASE_DATABASE_URL' => 'https://example.firebaseio.com',
             'FIREBASE_CREDENTIALS_JSON' => json_encode(['type' => 'service_account', 'project_id' => 'test-project', 'client_email' => 'test@example.com', 'private_key' => 'test-only-not-a-real-key']),
             'REDIS_URL' => 'rediss://default:test-password@example.com:6379/0',
-            'SESSION_DRIVER' => 'cookie', 'SESSION_ENCRYPT' => 'true', 'SESSION_SECURE_COOKIE' => 'true', 'CACHE_STORE' => 'redis',
+            'SESSION_DRIVER' => 'redis', 'SESSION_CONNECTION' => 'default', 'SESSION_STORE' => 'redis',
+            'SESSION_ENCRYPT' => 'true', 'SESSION_SECURE_COOKIE' => 'true', 'CACHE_STORE' => 'redis',
         ];
     }
 
@@ -48,8 +49,18 @@ class VercelConfigurationTest extends TestCase
     {
         $process = $this->validate(['REDIS_URL' => 'https://example.com', 'APP_URL' => 'http://example.com', 'SESSION_DRIVER' => 'array', 'CACHE_STORE' => 'file']);
         $this->assertFalse($process->isSuccessful());
-        foreach (['REDIS_URL', 'APP_URL', 'cookie sessions', 'CACHE_STORE'] as $message) {
+        foreach (['REDIS_URL', 'APP_URL', 'Redis sessions', 'CACHE_STORE'] as $message) {
             $this->assertStringContainsString($message, $process->getErrorOutput());
+        }
+    }
+
+    public function test_cookie_payload_sessions_and_non_redis_session_stores_are_rejected(): void
+    {
+        foreach ([['SESSION_DRIVER' => 'cookie'], ['SESSION_STORE' => 'file']] as $changes) {
+            $process = $this->validate($changes);
+            $this->assertFalse($process->isSuccessful());
+            $this->assertStringContainsString('Redis sessions', $process->getErrorOutput());
+            $this->assertStringNotContainsString('test-password', $process->getErrorOutput());
         }
     }
 }

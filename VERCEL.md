@@ -12,7 +12,7 @@ You need:
 - A managed Redis database with a Redis/TCP connection URL. Use its `rediss://` TLS URL, not an HTTPS REST API URL.
 - A stable Laravel application key for each environment.
 
-This configuration uses encrypted cookie sessions and Redis for shared cache and rate limits. It does not require a separate SQL database or SQL migrations. Firebase remains the source for accounts, profiles, classes, and game records. Local XAMPP configuration continues to support credential files and SQL sessions.
+This configuration uses Redis for encrypted server-side sessions, shared cache, and rate limits. The browser receives a small session identifier cookie instead of the session payload. It does not require a separate SQL database or SQL migrations. Firebase remains the source for accounts, profiles, classes, and game records. Local XAMPP configuration continues to support credential files and SQL sessions.
 
 ## 1. Upload the source
 
@@ -46,7 +46,9 @@ APP_DEBUG=false
 PORT=80
 LOG_CHANNEL=stderr
 LOG_LEVEL=warning
-SESSION_DRIVER=cookie
+SESSION_DRIVER=redis
+SESSION_CONNECTION=default
+SESSION_STORE=redis
 SESSION_ENCRYPT=true
 SESSION_SECURE_COOKIE=true
 SESSION_SAME_SITE=lax
@@ -58,7 +60,9 @@ QUEUE_CONNECTION=sync
 TRUSTED_PROXIES=*
 ```
 
-Do not use file or array sessions/cache in this deployment. Cookie sessions are encrypted and still subject to the application's live Firebase account checks and expiration rules. Redis keeps rate limits and cached results consistent across container instances. Both Redis connections use database 0 for providers that do not support additional logical databases.
+Do not use file, array, or cookie-payload sessions in this deployment. Redis sessions are encrypted and still subject to the application's live Firebase account checks and expiration rules. Redis also keeps rate limits and cached results consistent across container instances. Both Redis connections use database 0 for providers that do not support additional logical databases.
+
+If upgrading from `SESSION_DRIVER=cookie`, update that variable in Vercel before redeploying; an existing Vercel variable overrides the Dockerfile default. Set `SESSION_STORE=redis` and `SESSION_CONNECTION=default` too. Existing cookie-backed logins do not migrate to Redis, so users sign in again. Clear this website's old cookies once after the upgrade, especially if Chrome already shows **431 Request Header Fields Too Large**. Deleting only this site's data is enough; keep other websites' data.
 
 Do not regenerate `APP_KEY` on each deployment. Use separate keys and Redis prefixes for Preview and Production. Prefer a separate Firebase project for previews; a preview using production Firebase can modify real accounts and classes.
 
@@ -121,6 +125,7 @@ The container listens on port 80 by default, matching Vercel's default routing p
 - **Startup configuration error:** Supply the missing environment variables and redeploy.
 - **Redis connection error:** Use the provider's Redis/TCP TLS URL, verify its credentials, and allow connections from the deployment.
 - **Login returns 419:** Check the stable `APP_KEY`, cookie settings, deployed HTTPS hostname, and proxy configuration.
+- **431 Request Header Fields Too Large:** Clear cookies/site data for this website and retry, or use a fresh Incognito window. Ensure Production uses `SESSION_DRIVER=redis`, `SESSION_STORE=redis`, and `SESSION_CONNECTION=default`, then redeploy. Old cookie-payload sessions can accumulate large headers during session rotation. A request already rejected upstream cannot reach Laravel to clear those cookies automatically.
 - **Unstyled page:** Confirm the Docker service deployed and the frontend build completed. Remove static-site build/output overrides.
 - **Firebase service unavailable:** Check the JSON environment value, project/database URLs, and service-account permissions.
 

@@ -48,8 +48,11 @@ if (getenv('APP_ENV') === 'production') {
     if (filter_var(getenv('APP_DEBUG'), FILTER_VALIDATE_BOOL)) {
         $errors[] = 'APP_DEBUG must be false in production.';
     }
-    if (getenv('SESSION_DRIVER') !== 'cookie' || ! filter_var(getenv('SESSION_ENCRYPT'), FILTER_VALIDATE_BOOL) || ! filter_var(getenv('SESSION_SECURE_COOKIE'), FILTER_VALIDATE_BOOL)) {
-        $errors[] = 'Vercel requires encrypted, secure cookie sessions for this configuration.';
+    if (getenv('SESSION_DRIVER') !== 'redis' || ! filter_var(getenv('SESSION_ENCRYPT'), FILTER_VALIDATE_BOOL) || ! filter_var(getenv('SESSION_SECURE_COOKIE'), FILTER_VALIDATE_BOOL)) {
+        $errors[] = 'Vercel requires encrypted Redis sessions and secure session cookies. Set SESSION_DRIVER=redis, SESSION_ENCRYPT=true, and SESSION_SECURE_COOKIE=true.';
+    }
+    if (getenv('SESSION_STORE') && getenv('SESSION_STORE') !== 'redis') {
+        $errors[] = 'SESSION_STORE must be redis or unset for Redis sessions.';
     }
     if (getenv('CACHE_STORE') !== 'redis') {
         $errors[] = 'CACHE_STORE must be redis for shared cache and throttling.';

@@ -1,7 +1,10 @@
 @extends('layouts.auth')
 @section('title', 'Set Your Password | ZeroRiskInitiative')
+@section('head')
+<link rel="preload" as="image" href="{{ Vite::asset('resources/images/auth-background.webp') }}" type="image/webp" fetchpriority="high">
+@endsection
 @section('content')
-<main id="main-content" tabindex="-1" class="page"><div class="auth-container">
+<main id="main-content" tabindex="-1" class="page auth-background"><div class="auth-container">
     <section class="brand-panel"><div class="brand-badge">EMAIL VERIFIED</div><h1>ZeroRisk<span>Initiative</span></h1><p>Welcome, {{ $student['fullname'] }}. Choose a password to use on the website and in the game.</p></section>
     <section class="form-panel">
         <h2>Set your password</h2><p class="subtitle">Verified email: {{ $student['email'] }}</p>

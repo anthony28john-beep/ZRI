@@ -21,7 +21,7 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'max:128'],
         ]);
         $user = $accounts->signIn($validated['email'], $validated['password']);
-        $request->session()->regenerate();
+        $request->session()->regenerate(true);
         $request->session()->put('firebase_user', array_merge($user, ['authenticated_at' => now()->timestamp]));
 
         return redirect()->route('dashboard')->with('success', 'Login successful!');
